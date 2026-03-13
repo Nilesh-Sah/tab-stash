@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tab Stash</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+
+  <!-- ── Header ──────────────────────────────────────────────────── -->
+  <header class="app-header">
+    <div class="logo">
+      <span class="logo-icon">⬡</span>
+      <span class="logo-text">Tab Stash</span>
+    </div>
+    <div class="header-actions">
+      <button id="export-btn" class="btn-ghost" title="Export all stashes">Export</button>
+      <button id="import-btn" class="btn-ghost" title="Import stashes">Import</button>
+      <input type="file" id="import-file" accept=".json" style="display:none;" />
+    </div>
+  </header>
+
+  <!-- ── Open Tabs Panel ─────────────────────────────────────────── -->
+  <section class="panel">
+    <div class="panel-header">
+      <h2>Open Tabs <span id="open-tab-count" class="count-badge">0</span></h2>
+      <button id="stash-all-btn" class="btn-primary">Stash All & Close</button>
+    </div>
+    <div id="open-tabs-list" class="tab-list"></div>
+  </section>
+
+  <!-- ── Saved Groups Panel ──────────────────────────────────────── -->
+  <section class="panel">
+    <div class="panel-header">
+      <h2>Saved Groups</h2>
+    </div>
+
+    <!-- New group input -->
+    <div class="new-group-row">
+      <input type="text" id="new-group-name" placeholder="Group name…" maxlength="50" />
+      <button id="create-group-btn" class="btn-primary">+ New Group</button>
+    </div>
+
+    <!-- Groups list -->
+    <div id="groups-container"></div>
+  </section>
+
+  <script src="storage.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
